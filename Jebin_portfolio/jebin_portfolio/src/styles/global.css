@@ -1,0 +1,82 @@
+:root {
+  /* Dark Theme Variables (Template Colors) */
+  --bg-primary: #0f1319;
+  --bg-secondary: #161b22;
+  --text-primary: #ffffff;
+  --text-secondary: #8b949e;
+  --accent: #e05a47; /* Orange-coral highlight from template */
+  --accent-secondary: #21262d;
+  --nav-bg: rgba(15, 19, 25, 0.85);
+  --transition-speed: 0.3s;
+}
+
+[data-theme='light'] {
+  /* Light Theme Variables */
+  --bg-primary: #f4f6f9;
+  --bg-secondary: #ffffff;
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --accent: #2563eb; /* Royal Blue */
+  --accent-secondary: #e2e8f0;
+  --nav-bg: rgba(244, 246, 249, 0.85);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  scroll-behavior: smooth;
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  transition: background-color var(--transition-speed), color var(--transition-speed);
+  overflow-x: hidden;
+}
+
+section {
+  padding: 100px 10% 80px 10%;
+  min-height: 80vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* Base Utility Animations */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes pulseRing {
+  0% { transform: scale(0.95); opacity: 0.5; }
+  50% { transform: scale(1.05); opacity: 0.8; }
+  100% { transform: scale(0.95); opacity: 0.5; }
+}
+
+/* Tablet Responsive Adjustments */
+@media (max-width: 992px) {
+  section {
+    padding: 80px 5% 60px 5%;
+  }
+}
+
+/* Mobile Responsive Adjustments */
+@media (max-width: 576px) {
+  section {
+    padding: 80px 20px 40px 20px;
+  }
+}

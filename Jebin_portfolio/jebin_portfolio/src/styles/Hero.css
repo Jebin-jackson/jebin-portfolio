@@ -1,0 +1,124 @@
+/* src/styles/Hero.css */
+.hero-section {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  align-items: center;
+  gap: 40px;
+  animation: fadeIn 1s ease-out;
+}
+
+.hero-content {
+  animation: fadeInUp 0.8s ease-out;
+}
+
+.hero-greeting {
+  font-size: 1.5rem;
+  color: var(--text-primary);
+  margin-bottom: 5px;
+}
+
+.hero-title {
+  font-size: 3.5rem;
+  font-weight: 700;
+  margin-left: 20px;
+  color: var(--text-primary);
+}
+
+.hero-subtitle {
+  font-size: 2.8rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 30px;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 50px;
+}
+
+.btn {
+  padding: 12px 24px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+}
+
+.btn-primary {
+  background-color: var(--accent);
+  color: #fff;
+}
+
+.btn-primary:hover {
+  opacity: 0.9;
+  transform: translateY(-2px);
+}
+
+.btn-secondary {
+  border: 1px solid var(--text-secondary);
+  color: var(--text-primary);
+}
+
+.btn-secondary:hover {
+  background-color: var(--accent-secondary);
+  transform: translateY(-2px);
+}
+
+.tech-marquee {
+  display: flex;
+  gap: 30px;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  border-top: 1px solid var(--accent-secondary);
+  padding-top: 20px;
+  max-width: 90%;
+}
+
+/* Template Image Circle Ring Configuration */
+.hero-image-container {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  animation: fadeIn 1.2s ease-out;
+}
+
+.profile-img {
+  width: 320px;
+  height: 320px;
+  border-radius: 50%;
+  object-fit: cover;
+  z-index: 2;
+}
+
+.graphic-ring {
+  position: absolute;
+  width: 380px;
+  height: 380px;
+  border-radius: 50%;
+  border: 2px solid var(--accent);
+  opacity: 0.6;
+  animation: pulseRing 4s infinite ease-in-out;
+  z-index: 1;
+}
+
+/* Tablet & Responsive Scaling Rules */
+@media (max-width: 992px) {
+  .hero-section {
+    grid-template-columns: 1fr;
+    text-align: center;
+    margin-top: 60px;
+  }
+  .hero-buttons { justify-content: center; }
+  .tech-marquee { justify-content: center; max-width: 100%; }
+  .hero-image-container { order: -1; margin-bottom: 20px; }
+}
+
+@media (max-width: 576px) {
+  .hero-title { font-size: 2.5rem; }
+  .hero-subtitle { font-size: 2rem; }
+  .profile-img { width: 240px; height: 240px; }
+  .graphic-ring { width: 280px; height: 280px; }
+}
